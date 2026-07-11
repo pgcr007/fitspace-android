@@ -21,7 +21,7 @@ import com.fitspace.ar.ar.ArAvailability
 import com.fitspace.ar.ar.ArCheckResult
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onLaunchArScan: () -> Unit = {}) {
     val context = LocalContext.current
     var resultText by remember { mutableStateOf("Not checked yet") }
 
@@ -44,7 +44,10 @@ fun HomeScreen() {
         }) {
             Text("Check ARCore availability")
         }
-
         Text(text = resultText, modifier = Modifier.padding(top = 16.dp))
+
+        Button(onClick = onLaunchArScan, modifier = Modifier.padding(top = 24.dp)) {
+            Text("Scan My Room (AR)")
+        }
     }
 }

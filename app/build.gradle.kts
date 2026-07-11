@@ -60,4 +60,8 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.sceneview.ar)
     implementation(libs.lifecycle.viewmodel.compose)
+    implementation("androidx.compose.material:material-icons-extended")
+
+    // Phase 3: Compose-friendly runtime permission handling for CAMERA
+    implementation("com.google.accompanist:accompanist-permissions:0.37.3")
 }
